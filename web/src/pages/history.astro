@@ -29,13 +29,32 @@ const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
   }   
 `);
 
-const formerMembers = await sanityClient.fetch<SanityMember[]>(`
-  *[_type == "members" && isActive == false] | order(_createdAt asc) {
+// 1. Stáhni všechny členy ze Sanity
+const rawMembers = await sanityClient.fetch<SanityMember[]>(
+  `*[_type == "members"] {
     name,
     role,
-    yearsActive
+    yearsActive,
+    isActive
+  }`,
+);
+
+const getStartYear = (yearsActive?: string): number => {
+  if (!yearsActive) return 9999;
+  const match = yearsActive.match(/\d{4}/);
+  return match ? parseInt(match[0], 10) : 9999;
+};
+
+const chronicleMembers = rawMembers.sort((a, b) => {
+  const yearA = getStartYear(a.yearsActive);
+  const yearB = getStartYear(b.yearsActive);
+
+  if (yearA !== yearB) {
+    return yearA - yearB;
   }
-`);
+
+  return a.name.localeCompare(b.name, "cs");
+});
 ---
 
 <html lang="cs">
@@ -73,7 +92,7 @@ const formerMembers = await sanityClient.fetch<SanityMember[]>(`
           label: siteContent.titleArchivePerformances || "Představení",
           href: "#performances",
         },
-        ...(formerMembers.length > 0
+        ...(chronicleMembers.length > 0
           ? [
               {
                 label: siteContent.titleFormerMembers || "Bývalí členové",
@@ -108,36 +127,33 @@ const formerMembers = await sanityClient.fetch<SanityMember[]>(`
         </div>
       </section>
 
-      {formerMembers.length > 0 && (
+      {chronicleMembers.length > 0 && (
         <section id="former-members" class="former-members-section">
           <h2 class="section-title-lined">
-            {siteContent.titleFormerMembers || "Bývalí členové"}
+            {siteContent.titleFormerMembers || "Kronika členů"}
           </h2>
 
           <div class="former-members-grid">
-            {formerMembers.map((member) => (
-              <div class="former-member-card">
+            {chronicleMembers.map((member) => (
+              <div
+                class:list={[
+                  "former-member-card",
+                  { "is-active-member": member.isActive !== false },
+                ]}
+              >
                 <div class="former-member-header">
-                  <strong class="former-member-name">{member.name}</strong>
-                  {member.yearsActive && (
-                    <span class="former-member-years">
-                      ({member.yearsActive})
-                    </span>
+                  <strong>{member.name}</strong>
+                  {member.isActive !== false && (
+                    <span class="active-badge">aktivní</span>
                   )}
                 </div>
-                {member.role && <p class="former-member-role">{member.role}</p>}
+                {member.yearsActive && (
+                  <span class="former-years">({member.yearsActive})</span>
+                )}
+                {member.role && <span class="former-role">{member.role}</span>}
               </div>
             ))}
           </div>
-
-          <p class="current-members-note">
-            {siteContent.formerMembersNote ||
-              "Současnou sestavu souboru najdete na"}{" "}
-            <a href="/clatonia/#members">
-              {siteContent.formerMembersLinkText || "hlavní stránce"}
-            </a>
-            .
-          </p>
         </section>
       )}
     </main>

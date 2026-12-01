@@ -98,3 +98,25 @@
 .history-intro p:last-child {
     margin-bottom: 0;
 }
+
+.former-member-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.active-badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.former-member-card.is-active-member {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}

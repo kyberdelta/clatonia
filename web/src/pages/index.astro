@@ -57,6 +57,9 @@ const member = await sanityClient.fetch<SanityMember[]>(`
     image
   }
 `);
+
+const hasChronicleMembers =
+  (await sanityClient.fetch<number>(`count(*[_type == "members"])`)) > 0;
 ---
 
 <html lang="cs">
@@ -123,6 +126,8 @@ const member = await sanityClient.fetch<SanityMember[]>(`
       <Members
         title={siteContent.titleMembers || "tmpTitleMembers"}
         items={member}
+        chronicleButtonText={siteContent.membersHistoryLinkText}
+        showChronicleButton={hasChronicleMembers}
       />
 
       <section id="contact" class="section container">

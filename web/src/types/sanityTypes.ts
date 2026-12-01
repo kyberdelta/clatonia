@@ -32,6 +32,7 @@ export interface SiteContent {
     titleArchivePerformances?: string;
     formerMembersNote?: string;
     formerMembersLinkText?: string;
+    membersHistoryLinkText?: string;
 }
 
 export interface SanityPerformance {

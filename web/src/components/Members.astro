@@ -7,28 +7,41 @@ import type { SanityMember } from "../types/sanityTypes";
 interface Props {
   title: string;
   items: SanityMember[];
+  chronicleButtonText?: string;
+  showChronicleButton?: boolean;
 }
 
-const { title, items } = Astro.props;
+const {
+  title,
+  items,
+  chronicleButtonText = "Kronika členů",
+  showChronicleButton = true,
+} = Astro.props;
 ---
 
 <section id="members" class="section container">
   <h2 class="section-title-lined">{title}</h2>
 
   <div class="member-grid">
-    {
-      items.map((person) => (
-        <div class="member-card">
-          {person.image && (
-            <img
-              src={urlFor(person.image).width(300).height(300).url()}
-              alt={person.name}
-            />
-          )}
-          <h3>{person.name}</h3>
-          {person.role && <p class="member-role">{person.role}</p>}
-        </div>
-      ))
-    }
+    {items.map((person) => (
+      <div class="member-card">
+        {person.image && (
+          <img
+            src={urlFor(person.image).width(300).height(300).url()}
+            alt={person.name}
+          />
+        )}
+        <h3>{person.name}</h3>
+        {person.role && <p class="member-role">{person.role}</p>}
+      </div>
+    ))}
   </div>
+
+  {showChronicleButton && (
+    <div class="members-footer">
+      <a href="/clatonia/history#former-members" class="chronicle-button">
+        {chronicleButtonText}
+      </a>
+    </div>
+  )}
 </section>
