@@ -5,6 +5,7 @@ import "../styles/components/header.css";
 interface Props {
   logoImage?: any;
   groupName: string;
+  tagline: string;
   titleAboutUs?: string;
   titlePerformances?: string;
   titleCalendar?: string;
@@ -17,6 +18,7 @@ interface Props {
 const {
   logoImage,
   groupName,
+  tagline,
   titleAboutUs,
   titlePerformances,
   titleCalendar,
@@ -32,25 +34,20 @@ const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
 <header class="header">
   <div class="container nav-bar">
     <a href="/clatonia/" class="logo">
-      {
-        finalLogoUrl !== "/logo.png" && (
-          <img
-            src={finalLogoUrl}
-            alt={`Logo ${groupName}`}
-            class="header-logo"
-          />
-        )
-      }
-      <strong>{groupName}</strong>
+      {finalLogoUrl !== "/logo.png" && (
+        <img src={finalLogoUrl} alt={`Logo ${groupName}`} class="header-logo" />
+      )}
+      <div class="logo-text">
+        <strong>{groupName}</strong>
+        {tagline && <span class="logo-subtitle">{tagline}</span>}
+      </div>
     </a>
 
     <nav class="desktop-nav">
       {titleAboutUs && <a href="/clatonia/#aboutUs">{titleAboutUs}</a>}
-      {
-        titlePerformances && (
-          <a href="/clatonia/#performances">{titlePerformances}</a>
-        )
-      }
+      {titlePerformances && (
+        <a href="/clatonia/#performances">{titlePerformances}</a>
+      )}
       {titleCalendar && <a href="/clatonia/#calendar">{titleCalendar}</a>}
       {titleMembers && <a href="/clatonia/#members">{titleMembers}</a>}
       {titleContact && <a href="/clatonia/#contact">{titleContact}</a>}
@@ -73,22 +70,22 @@ const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
       </button>
 
       <div id="dropdown-panel" class="dropdown-hidden">
-        <a href="/clatonia/" class="link">{titleHome}</a>
+        <a href="/clatonia/" class="link">
+          {titleHome}
+        </a>
         <div class="mobile-only-links">
           {titleAboutUs && <a href="/clatonia/#aboutUs">{titleAboutUs}</a>}
-          {
-            titlePerformances && (
-              <a href="/clatonia/#performances">{titlePerformances}</a>
-            )
-          }
+          {titlePerformances && (
+            <a href="/clatonia/#performances">{titlePerformances}</a>
+          )}
           {titleCalendar && <a href="/clatonia/#calendar">{titleCalendar}</a>}
           {titleMembers && <a href="/clatonia/#members">{titleMembers}</a>}
           {titleContact && <a href="/clatonia/#contact">{titleContact}</a>}
         </div>
 
-        <a href="/clatonia/history" class="link"
-          >{titleHistory || "Historie a archiv"}</a
-        >
+        <a href="/clatonia/history" class="link">
+          {titleHistory || "Historie a archiv"}
+        </a>
       </div>
     </div>
   </div>
