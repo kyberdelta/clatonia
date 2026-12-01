@@ -29,14 +29,43 @@
     display: block;
 }
 
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.15;
+}
+
+.logo-subtitle {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+    line-height: 1.1;
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 480px) {
+    .logo-subtitle {
+        font-size: 0.6rem;
+    }
+}
+
+.desktop-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
 .desktop-nav a {
-    margin-left: 1.5rem;
     text-decoration: none;
     color: var(--text-muted);
     font-weight: 500;
     transition: color 0.2s ease;
 }
-
 .desktop-nav a:hover {
     color: var(--primary);
 }
