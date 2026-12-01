@@ -3,14 +3,40 @@ import "../styles/components/footer.css";
 
 interface Props {
   groupName: string;
-  year: number;
+  footerText?: string;
+  footerLinkText?: string;
+  footerUrl?: string;
 }
 
-const { groupName, year } = Astro.props;
+const { groupName, footerText, footerLinkText, footerUrl } = Astro.props;
+const buildYear = new Date().getFullYear();
+const hasAffiliation = footerText?.trim() || footerLinkText?.trim();
 ---
 
 <footer class="footer">
-  <div class="container">
-    <p>&copy; {year} {groupName}. Všechna práva vyhrazena.</p>
+  <div class="container footer-content">
+    {hasAffiliation && (
+      <p class="footer-affiliation">
+        {footerText?.trim()}{" "}
+        {footerLinkText?.trim() &&
+          (footerUrl?.trim() ? (
+            <a href={footerUrl} target="_blank" rel="noopener noreferrer">
+              {footerLinkText}
+            </a>
+          ) : (
+            footerLinkText
+          ))}
+      </p>
+    )}
+    <p class="footer-copy">
+      &copy; <span id="footer-year">{buildYear}</span> {groupName}
+    </p>
   </div>
 </footer>
+
+<script>
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+</script>

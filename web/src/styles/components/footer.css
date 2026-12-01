@@ -5,8 +5,22 @@
     padding: 2rem;
 }
 
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
 }
 
+.footer-affiliation a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.footer-affiliation a:hover {
+    text-decoration: underline;
+}
+
+.footer-copy {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}

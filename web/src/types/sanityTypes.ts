@@ -33,6 +33,9 @@ export interface SiteContent {
     formerMembersNote?: string;
     formerMembersLinkText?: string;
     membersHistoryLinkText?: string;
+    footerText?: string;
+    footerLinkText?: string;
+    footerUrl?: string;
 }
 
 export interface SanityPerformance {

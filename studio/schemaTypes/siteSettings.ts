@@ -103,5 +103,28 @@ export default defineType({
             initialValue: 'Představení',
             fieldset: 'history',
         }),
+
+        // --- FOOTER ---
+
+        defineField({
+            name: 'footerText',
+            title: 'Text v patičce (před odkazem)',
+            type: 'string',
+            initialValue: 'Divadelní a šermířský soubor působící při',
+        }),
+        defineField({
+            name: 'footerLinkText',
+            title: 'Klikací text v patičce',
+            type: 'string',
+            initialValue: 'Městském kulturním středisku Klatovy',
+        }),
+        defineField({
+            name: 'footerUrl',
+            title: 'Odkaz v patičce (URL)',
+            type: 'url',
+            initialValue: 'https://www.mksklatovy.cz',
+        }),
     ],
+
+
 })
