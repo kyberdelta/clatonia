@@ -2,10 +2,16 @@
 import { urlFor } from "../lib/sanity";
 import "../styles/components/header.css";
 
+interface NavLink {
+  label: string;
+  href: string;
+}
+
 interface Props {
   logoImage?: any;
   groupName: string;
-  tagline: string;
+  tagline?: string;
+  navLinks?: NavLink[];
   titleAboutUs?: string;
   titlePerformances?: string;
   titleCalendar?: string;
@@ -19,6 +25,7 @@ const {
   logoImage,
   groupName,
   tagline,
+  navLinks,
   titleAboutUs,
   titlePerformances,
   titleCalendar,
@@ -29,12 +36,32 @@ const {
 } = Astro.props;
 
 const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
+
+const defaultLinks: NavLink[] = [
+  ...(titleAboutUs
+    ? [{ label: titleAboutUs, href: "/clatonia/#aboutUs" }]
+    : []),
+  ...(titlePerformances
+    ? [{ label: titlePerformances, href: "/clatonia/#performances" }]
+    : []),
+  ...(titleCalendar
+    ? [{ label: titleCalendar, href: "/clatonia/#calendar" }]
+    : []),
+  ...(titleMembers
+    ? [{ label: titleMembers, href: "/clatonia/#members" }]
+    : []),
+  ...(titleContact
+    ? [{ label: titleContact, href: "/clatonia/#contact" }]
+    : []),
+];
+
+const activeLinks = navLinks ?? defaultLinks;
 ---
 
 <header class="header">
   <div class="container nav-bar">
     <a href="/clatonia/" class="logo">
-      {finalLogoUrl !== "/logo.png" && (
+      {finalLogoUrl && (
         <img src={finalLogoUrl} alt={`Logo ${groupName}`} class="header-logo" />
       )}
       <div class="logo-text">
@@ -44,13 +71,9 @@ const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
     </a>
 
     <nav class="desktop-nav">
-      {titleAboutUs && <a href="/clatonia/#aboutUs">{titleAboutUs}</a>}
-      {titlePerformances && (
-        <a href="/clatonia/#performances">{titlePerformances}</a>
-      )}
-      {titleCalendar && <a href="/clatonia/#calendar">{titleCalendar}</a>}
-      {titleMembers && <a href="/clatonia/#members">{titleMembers}</a>}
-      {titleContact && <a href="/clatonia/#contact">{titleContact}</a>}
+      {activeLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
     </nav>
 
     <div class="menu-wrapper">
@@ -73,15 +96,14 @@ const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
         <a href="/clatonia/" class="link">
           {titleHome}
         </a>
-        <div class="mobile-only-links">
-          {titleAboutUs && <a href="/clatonia/#aboutUs">{titleAboutUs}</a>}
-          {titlePerformances && (
-            <a href="/clatonia/#performances">{titlePerformances}</a>
-          )}
-          {titleCalendar && <a href="/clatonia/#calendar">{titleCalendar}</a>}
-          {titleMembers && <a href="/clatonia/#members">{titleMembers}</a>}
-          {titleContact && <a href="/clatonia/#contact">{titleContact}</a>}
-        </div>
+
+        {activeLinks.length > 0 && (
+          <div class="mobile-only-links">
+            {activeLinks.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        )}
 
         <a href="/clatonia/history" class="link">
           {titleHistory || "Historie a archiv"}
@@ -99,6 +121,12 @@ const finalLogoUrl = logoImage ? urlFor(logoImage).url() : "";
     toggleBtn.addEventListener("click", (event) => {
       event.stopPropagation();
       dropdownPanel.classList.toggle("is-active");
+    });
+
+    dropdownPanel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        dropdownPanel.classList.remove("is-active");
+      });
     });
 
     document.addEventListener("click", (event) => {

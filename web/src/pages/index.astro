@@ -51,7 +51,7 @@ const performance = await sanityClient.fetch<SanityPerformance[]>(`
 `);
 
 const member = await sanityClient.fetch<SanityMember[]>(`
-  *[_type == "members"] | order(_createdAt asc) {
+  *[_type == "members" && isActive != false] | order(_createdAt asc) {
     name,
     role,
     image
@@ -102,7 +102,12 @@ const member = await sanityClient.fetch<SanityMember[]>(`
 
       <section id="aboutUs" class="section container">
         <h2 class="section-title-lined">{siteContent.titleAboutUs}</h2>
-        <p class="about-text">{siteContent.aboutText}</p>
+        <div class="about-text text-justify">
+          {siteContent.aboutText &&
+            siteContent.aboutText
+              .split("\n")
+              .map((paragraph) => paragraph.trim() && <p>{paragraph}</p>)}
+        </div>
       </section>
 
       <Performances

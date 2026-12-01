@@ -28,6 +28,10 @@ export interface SiteContent {
     instagramUrl?: string;
     youtubeUrl?: string;
     introHistory?: string;
+    titleFormerMembers?: string;
+    titleArchivePerformances?: string;
+    formerMembersNote?: string;
+    formerMembersLinkText?: string;
 }
 
 export interface SanityPerformance {
@@ -43,6 +47,8 @@ export interface SanityPerformance {
 
 export interface SanityMember {
     name: string;
-    role: string;
+    role?: string;
     image?: any;
+    yearsActive?: string;
+    isActive?: boolean;
 }

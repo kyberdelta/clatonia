@@ -14,24 +14,22 @@ const { title, items } = Astro.props;
   <h2 class="section-title-lined">{title}</h2>
 
   <div class="performances-list">
-    {
-      items.map((item) => (
-        <div class="performance-row">
-          {item.image && (
-            <div class="performance-image">
-              <img
-                src={urlFor(item.image).width(500).height(500).url()}
-                alt={item.title}
-              />
-            </div>
-          )}
-
-          <div class="performance-content">
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
+    {items.map((item) => (
+      <div class="performance-row">
+        {item.image && (
+          <div class="performance-image">
+            <img
+              src={urlFor(item.image).width(500).height(500).url()}
+              alt={item.title}
+            />
           </div>
+        )}
+
+        <div class="performance-content text-justify">
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
         </div>
-      ))
-    }
+      </div>
+    ))}
   </div>
 </section>

@@ -12,8 +12,6 @@ export default defineType({
         { name: 'history', title: 'Historie' },
     ],
     fields: [
-
-
         defineField({ name: 'title', title: 'Název dokumentu (jen administrace)', type: 'string', initialValue: 'Hlavní nastavení webu' }),
 
         defineField({
@@ -29,7 +27,7 @@ export default defineType({
                 layout: 'radio',
                 direction: 'horizontal'
             },
-            initialValue: 'font-modern',
+            initialValue: 'font-clatonia',
             validation: Rule => Rule.required()
         }),
 
@@ -50,6 +48,21 @@ export default defineType({
         defineField({ name: 'tagline', title: 'Podtitulek', type: 'string' }),
         defineField({ name: 'aboutText', title: 'Text O nás', type: 'text' }),
 
+        // --- ČLENOVÉ ---
+
+        defineField({
+            name: 'membersHistoryNote',
+            title: 'Text odkazu na bývalé členy (před odkazem)',
+            type: 'string',
+            initialValue: 'Bývalé členy souboru najdete v sekci',
+        }),
+        defineField({
+            name: 'membersHistoryLinkText',
+            title: 'Klikací text odkazu na bývalé členy',
+            type: 'string',
+            initialValue: 'historie',
+        }),
+
         // --- KONTAKTY ---
         defineField({ name: 'email', title: 'E-mail', type: 'string', fieldset: 'contact' }),
         defineField({ name: 'phone', title: 'Telefon', type: 'string', fieldset: 'contact' }),
@@ -62,6 +75,33 @@ export default defineType({
 
         // --- HISTORIE ---
         defineField({ name: 'introHistory', title: 'Úvodní text na stránce Historie', type: 'text', fieldset: 'history' }),
-
+        defineField({
+            name: 'titleFormerMembers',
+            title: 'Nadpis sekce bývalých členů',
+            type: 'string',
+            initialValue: 'Bývalí členové',
+            fieldset: 'history',
+        }),
+        defineField({
+            name: 'formerMembersNote',
+            title: 'Text odkazu na současné členy (před odkazem)',
+            type: 'string',
+            initialValue: 'Současnou sestavu souboru najdete na',
+            fieldset: 'history',
+        }),
+        defineField({
+            name: 'formerMembersLinkText',
+            title: 'Klikací text odkazu na hlavní stránku',
+            type: 'string',
+            initialValue: 'hlavní stránce',
+            fieldset: 'history',
+        }),
+        defineField({
+            name: 'titleArchivePerformances',
+            title: 'Nadpis sekce představení v historii',
+            type: 'string',
+            initialValue: 'Představení',
+            fieldset: 'history',
+        }),
     ],
 })

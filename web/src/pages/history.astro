@@ -5,9 +5,13 @@ import "../styles/pages/history.css";
 
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import HistoryItem from "../components/HistoryItem.astro"; // Vaše nová komponenta
+import HistoryItem from "../components/HistoryItem.astro";
 
-import type { SiteContent, SanityPerformance } from "../types/sanityTypes";
+import type {
+  SiteContent,
+  SanityPerformance,
+  SanityMember,
+} from "../types/sanityTypes";
 
 const siteContent = await sanityClient.fetch<SiteContent>(`
   *[_type == "siteSettings"][0]
@@ -23,6 +27,14 @@ const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
     "image": image.asset->url,
     "galleryUrls": gallery[].asset->url
   }   
+`);
+
+const formerMembers = await sanityClient.fetch<SanityMember[]>(`
+  *[_type == "members" && isActive == false] | order(_createdAt asc) {
+    name,
+    role,
+    yearsActive
+  }
 `);
 ---
 
@@ -41,7 +53,8 @@ const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
     <script
       data-goatcounter="https://kyberdelta.goatcounter.com/count"
       async
-      src="//gc.zgo.at/count.js"></script>
+      src="//gc.zgo.at/count.js"
+    ></script>
 
     <title>
       {siteContent.titleHistory || "Historie"} | {siteContent.groupName}
@@ -52,24 +65,81 @@ const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
     <Header
       logoImage={siteContent.logo}
       groupName={siteContent.groupName || "tmpGroupName"}
+      tagline={siteContent.tagline}
       titleHistory={siteContent.titleHistory}
       titleHome={siteContent.titleHome}
+      navLinks={[
+        {
+          label: siteContent.titleArchivePerformances || "Představení",
+          href: "#performances",
+        },
+        ...(formerMembers.length > 0
+          ? [
+              {
+                label: siteContent.titleFormerMembers || "Bývalí členové",
+                href: "#former-members",
+              },
+            ]
+          : []),
+      ]}
     />
 
     <main class="container history-main">
       <h1 class="page-title">
         {siteContent.titleHistory || "Historie představení"}
       </h1>
-      <p class="history-intro">
-        {
+      <div class="history-intro">
+        {(
           siteContent.introHistory ||
-            "Archiv naší divadelní a ohňové tvorby napříč lety."
-        }
-      </p>
-
-      <div class="accordion-container">
-        {allPerformances.map((perf) => <HistoryItem perf={perf} />)}
+          "Archiv naší divadelní a ohňové tvorby napříč lety."
+        )
+          .split("\n")
+          .map((paragraph) => paragraph.trim() && <p>{paragraph}</p>)}
       </div>
+
+      <section id="performances" class="history-section">
+        <h2 class="section-title-lined">
+          {siteContent.titleArchivePerformances || "Představení"}
+        </h2>
+        <div class="accordion-container">
+          {allPerformances.map((perf) => (
+            <HistoryItem perf={perf} />
+          ))}
+        </div>
+      </section>
+
+      {formerMembers.length > 0 && (
+        <section id="former-members" class="former-members-section">
+          <h2 class="section-title-lined">
+            {siteContent.titleFormerMembers || "Bývalí členové"}
+          </h2>
+
+          <div class="former-members-grid">
+            {formerMembers.map((member) => (
+              <div class="former-member-card">
+                <div class="former-member-header">
+                  <strong class="former-member-name">{member.name}</strong>
+                  {member.yearsActive && (
+                    <span class="former-member-years">
+                      ({member.yearsActive})
+                    </span>
+                  )}
+                </div>
+                {member.role && <p class="former-member-role">{member.role}</p>}
+              </div>
+            ))}
+          </div>
+
+          <p class="current-members-note">
+            {siteContent.formerMembersNote ||
+              "Současnou sestavu souboru najdete na"}{" "}
+            <a href="/clatonia/#members">
+              {siteContent.formerMembersLinkText || "hlavní stránce"}
+            </a>
+            .
+          </p>
+        </section>
+      )}
     </main>
 
     <Footer groupName={siteContent.groupName || "tmpGroupName"} year={2026} />

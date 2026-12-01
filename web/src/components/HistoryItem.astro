@@ -21,11 +21,9 @@ const galleryId = "gallery-" + Math.random().toString(36).substr(2, 9);
 
       <h2 class="perf-title">
         {perf.title}
-        {
-          perf.yearsActive && (
-            <span class="perf-years">({perf.yearsActive})</span>
-          )
-        }
+        {perf.yearsActive && (
+          <span class="perf-years">({perf.yearsActive})</span>
+        )}
       </h2>
     </div>
 
@@ -33,48 +31,42 @@ const galleryId = "gallery-" + Math.random().toString(36).substr(2, 9);
   </summary>
 
   {/* TĚLO AKORDEONU (Obsah) */}
-  <div class="perf-body">
+  <div class="perf-body text-justify">
     {perf.description && <p class="perf-desc">{perf.description}</p>}
 
     {/* YOUTUBE VIDEO */}
-    {
-      perf.youtubeUrl && (
-        <div class="video-wrapper">
-          <iframe
-            loading="lazy"
-            src={perf.youtubeUrl.replace("watch?v=", "embed/")}
-            allow="fullscreen; autoplay; encrypted-media"
-            allowfullscreen
-          />
-        </div>
-      )
-    }
+    {perf.youtubeUrl && (
+      <div class="video-wrapper">
+        <iframe
+          loading="lazy"
+          src={perf.youtubeUrl.replace("watch?v=", "embed/")}
+          allow="fullscreen; autoplay; encrypted-media"
+          allowfullscreen
+        />
+      </div>
+    )}
 
     {/* FOTOGALERIE S KLIKACÍMI OBRÁZKY */}
-    {
-      perf.galleryUrls && perf.galleryUrls.length > 0 && (
-        <div class="gallery-grid" data-gallery-id={galleryId}>
-          {perf.galleryUrls.map((url, index) => (
-            <img
-              src={url}
-              loading="lazy"
-              alt={`Fotografie z představení ${perf.title}`}
-              class="gallery-img lightbox-trigger"
-              data-index={index}
-            />
-          ))}
-        </div>
-      )
-    }
+    {perf.galleryUrls && perf.galleryUrls.length > 0 && (
+      <div class="gallery-grid" data-gallery-id={galleryId}>
+        {perf.galleryUrls.map((url, index) => (
+          <img
+            src={url}
+            loading="lazy"
+            alt={`Fotografie z představení ${perf.title}`}
+            class="gallery-img lightbox-trigger"
+            data-index={index}
+          />
+        ))}
+      </div>
+    )}
   </div>
 </details>
 
-{
-  /* 
+{/* 
   Tento skript se postará o vygenerování JEDNOHO globálního okna Lightboxu pro celou stránku.
   Astro díky tagu <script> zařídí, že se kód nespustí 10x, ale jen jednou na klientovi.
-*/
-}
+*/}
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     // 1. Zkontrolujeme, zda už Lightbox okno na stránce náhodou neexistuje

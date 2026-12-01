@@ -87,3 +87,16 @@ body {
     margin-bottom: 2.5rem;
     text-transform: uppercase;
 }
+
+.about-text p {
+    margin-bottom: 1.2rem;
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
+.text-justify p {
+    text-align: justify;
+    hyphens: auto;
+}
