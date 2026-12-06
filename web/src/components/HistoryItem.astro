@@ -8,6 +8,10 @@ interface Props {
 
 const { perf } = Astro.props;
 
+const INITIAL_LIMIT = 5;
+const galleryUrls = perf.galleryUrls ?? [];
+const extraCount = Math.max(0, galleryUrls.length - INITIAL_LIMIT);
+
 // Vytvoříme unikátní ID pro tuto konkrétní galerii (aby se obrázky nesmíchaly dohromady)
 // Můžeme použít např. název převedený na malá písmena bez mezer nebo náhodný string
 const galleryId = "gallery-" + Math.random().toString(36).substr(2, 9);
@@ -47,17 +51,37 @@ const galleryId = "gallery-" + Math.random().toString(36).substr(2, 9);
     )}
 
     {/* FOTOGALERIE S KLIKACÍMI OBRÁZKY */}
-    {perf.galleryUrls && perf.galleryUrls.length > 0 && (
-      <div class="gallery-grid" data-gallery-id={galleryId}>
-        {perf.galleryUrls.map((url, index) => (
-          <img
-            src={url}
-            loading="lazy"
-            alt={`Fotografie z představení ${perf.title}`}
-            class="gallery-img lightbox-trigger"
-            data-index={index}
-          />
-        ))}
+    {galleryUrls.length > 0 && (
+      <div class="gallery-wrapper">
+        <div class="gallery-grid" data-gallery-id={galleryId}>
+          {galleryUrls.map((url, index) => (
+            <img
+              src={url}
+              loading="lazy"
+              alt={`Fotografie z představení ${perf.title}`}
+              class:list={[
+                "gallery-img",
+                "lightbox-trigger",
+                { "is-extra": index >= INITIAL_LIMIT },
+              ]}
+              data-index={index}
+            />
+          ))}
+        </div>
+
+        {extraCount > 0 && (
+          <div class="gallery-toggle-wrap">
+            <button
+              type="button"
+              class="gallery-toggle-btn"
+              aria-expanded="false"
+              data-gallery-toggle={galleryId}
+              data-extra-count={extraCount}
+            >
+              Zobrazit další fotky (+{extraCount})
+            </button>
+          </div>
+        )}
       </div>
     )}
   </div>
@@ -178,6 +202,35 @@ const galleryId = "gallery-" + Math.random().toString(36).substr(2, 9);
         if (e.key === "ArrowRight") showNext();
         if (e.key === "Escape") closeModal();
       }
+    });
+
+    // 4. Nezávislé rozbalování a zabalování galerií
+    const toggleButtons = document.querySelectorAll<HTMLButtonElement>(
+      "[data-gallery-toggle]",
+    );
+
+    toggleButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-gallery-toggle");
+        const extraCount = btn.getAttribute("data-extra-count") || "";
+        if (!targetId) return;
+
+        const galleryGrid = document.querySelector<HTMLElement>(
+          `.gallery-grid[data-gallery-id="${targetId}"]`,
+        );
+        if (!galleryGrid) return;
+
+        const isExpanded = galleryGrid.classList.toggle("is-expanded");
+        btn.setAttribute("aria-expanded", String(isExpanded));
+
+        if (isExpanded) {
+          btn.textContent = "Zabalit galerii";
+        } else {
+          btn.textContent = `Zobrazit další fotky (+${extraCount})`;
+          const accordion = btn.closest(".perf-accordion") || galleryGrid;
+          accordion.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
     });
   });
 </script>

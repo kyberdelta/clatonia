@@ -117,6 +117,35 @@ details[open] .accordion-indicator::after {
     transform: scale(1.02);
 }
 
+.gallery-grid:not(.is-expanded) .gallery-img.is-extra {
+    display: none;
+}
+
+.gallery-toggle-wrap {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.gallery-toggle-btn {
+    display: inline-block;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    color: var(--primary);
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.gallery-toggle-btn:hover {
+    background-color: var(--primary);
+    color: var(--bg-main);
+    transform: translateY(-1px);
+}
+
 /* --- LIGHTBOX (Modální okno přes celou obrazovku) --- */
 .lightbox-modal {
     display: none;
