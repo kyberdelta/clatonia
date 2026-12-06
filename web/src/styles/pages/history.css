@@ -49,7 +49,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.4rem;
+    gap: 0.45rem;
 }
 
 .former-member-name {
@@ -58,12 +58,12 @@
 }
 
 .former-member-years {
+    margin-top: 0.25rem;
     color: var(--text-muted);
     font-size: 0.85rem;
 }
 
 .former-member-role {
-    margin: 0.35rem 0 0;
     color: var(--text-muted);
     font-size: 0.9rem;
     line-height: 1.4;
@@ -97,13 +97,6 @@
 
 .history-intro p:last-child {
     margin-bottom: 0;
-}
-
-.former-member-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
 }
 
 .active-badge {

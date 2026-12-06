@@ -142,15 +142,17 @@ const chronicleMembers = rawMembers.sort((a, b) => {
                 ]}
               >
                 <div class="former-member-header">
-                  <strong>{member.name}</strong>
+                  <strong class="former-member-name">{member.name}</strong>
+                  {member.role && (
+                    <span class="former-member-role">{member.role}</span>
+                  )}
                   {member.isActive !== false && (
                     <span class="active-badge">aktivní</span>
                   )}
                 </div>
                 {member.yearsActive && (
-                  <span class="former-years">({member.yearsActive})</span>
+                  <div class="former-member-years">({member.yearsActive})</div>
                 )}
-                {member.role && <span class="former-role">{member.role}</span>}
               </div>
             ))}
           </div>
