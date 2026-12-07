@@ -17,10 +17,11 @@ const siteContent = await sanityClient.fetch<SiteContent>(`
   *[_type == "siteSettings"][0]
 `);
 
-const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
+const rawPerformances = await sanityClient.fetch<SanityPerformance[]>(`
   *[_type == "performance"] | order(_createdAt desc) {
     title,
     performanceType,
+    isActive,
     yearsActive,
     description,
     youtubeUrl,
@@ -28,6 +29,27 @@ const allPerformances = await sanityClient.fetch<SanityPerformance[]>(`
     "galleryUrls": gallery[].asset->url
   }   
 `);
+
+const getLatestYear = (yearsActive?: string): number => {
+  if (!yearsActive) return 0;
+  const matches = yearsActive.match(/\d{4}/g);
+  return matches ? Math.max(...matches.map((y) => parseInt(y, 10))) : 0;
+};
+
+const allPerformances = [...rawPerformances].sort((a, b) => {
+  const yearA = getLatestYear(a.yearsActive);
+  const yearB = getLatestYear(b.yearsActive);
+
+  if (yearA !== yearB) {
+    return yearB - yearA;
+  }
+
+  if (Boolean(a.isActive) !== Boolean(b.isActive)) {
+    return a.isActive ? -1 : 1;
+  }
+
+  return a.title.localeCompare(b.title, "cs");
+});
 
 // 1. Stáhni všechny členy ze Sanity
 const rawMembers = await sanityClient.fetch<SanityMember[]>(
