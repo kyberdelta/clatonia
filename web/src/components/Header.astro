@@ -55,6 +55,7 @@ const defaultLinks: NavLink[] = [
     : []),
 ];
 
+const isSubpageNav = Array.isArray(navLinks);
 const activeLinks = navLinks ?? defaultLinks;
 ---
 
@@ -93,11 +94,14 @@ const activeLinks = navLinks ?? defaultLinks;
       </button>
 
       <div id="dropdown-panel" class="dropdown-hidden">
-        <a href="/clatonia/" class="link">
+        <a
+          href="/clatonia/"
+          class:list={["link", { "dropdown-home-link": isSubpageNav }]}
+        >
           {titleHome}
         </a>
 
-        {activeLinks.length > 0 && (
+        {!isSubpageNav && activeLinks.length > 0 && (
           <div class="mobile-only-links">
             {activeLinks.map((link) => (
               <a href={link.href}>{link.label}</a>
@@ -108,6 +112,14 @@ const activeLinks = navLinks ?? defaultLinks;
         <a href="/clatonia/history" class="link">
           {titleHistory || "Historie a archiv"}
         </a>
+
+        {isSubpageNav && activeLinks.length > 0 && (
+          <div class="mobile-only-links">
+            {activeLinks.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   </div>

@@ -130,8 +130,21 @@
     .mobile-only-links {
         display: flex;
         flex-direction: column;
+        padding-left: 0.75rem;
         border-bottom: 1px solid var(--border);
         margin-bottom: 0.5rem;
         padding-bottom: 0.5rem;
+    }
+
+    .mobile-only-links:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .dropdown-home-link {
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.75rem;
     }
 }
